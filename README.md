@@ -1,33 +1,30 @@
-# Floor Plan Cleaner V3
+# Floor Plan Handwriting to Clean Font Tool (V5)
 
-A user-friendly Streamlit app for cleaning floor plan images and exporting them as JPG or A4 PDF.
+This Streamlit app is for annotated floor-plan images.
 
-## Features
+## What it does
 
-- Upload JPG, JPEG, or PNG image
-- Remove colored handwriting/markups
-- Cleaner and smaller preview layout
-- Simple output type selector
-- Optional quick edit controls hidden inside an expander
-- Download Image as JPG
-- Download PDF as A4 by default
+- Upload the original annotated image.
+- Detect likely colored handwritten/markup text areas.
+- Prefill text using OCR.
+- Let the user correct the detected text.
+- Replace the handwritten text with clean typed font.
+- Download the result as JPG or A4 PDF.
 
-## Important
+## Important limitation
 
-For best markup removal, upload the original colored image. The app can remove colored markups such as red, green, blue, purple, pink, yellow, and orange.
-
-Black handwriting cannot be safely removed because it looks the same as black floor-plan lines.
+This app works best for **colored handwriting/markups** on top of a floor plan.
+If the handwriting is already black and merged with the plan lines, automatic separation will be poor.
 
 ## Deploy on Streamlit Community Cloud
 
-1. Create or open your GitHub repository.
-2. Upload/replace all files from this project.
-3. Open Streamlit Community Cloud.
-4. Select the repository.
-5. Main file path:
+1. Upload all project files to GitHub.
+2. Make sure these files exist in the repo root:
+   - `app.py`
+   - `requirements.txt`
+   - `packages.txt`
+   - `core/`
+3. In Streamlit Community Cloud, create/redeploy the app.
+4. Main file path: `app.py`
 
-```text
-app.py
-```
-
-6. Deploy or reboot the existing app.
+`packages.txt` installs the Tesseract OCR system package used by `pytesseract`.
