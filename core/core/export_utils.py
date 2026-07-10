@@ -1,0 +1,37 @@
+from io import BytesIO
+from PIL import Image
+
+
+def image_to_jpg_bytes(image: Image.Image, quality: int = 92) -> bytes:
+    buffer = BytesIO()
+    if image.mode != "RGB":
+        image = image.convert("RGB")
+    image.save(buffer, format="JPEG", quality=quality, optimize=True)
+    buffer.seek(0)
+    return buffer.getvalue()
+
+
+def image_to_pdf_bytes(image: Image.Image, margin: int = 40) -> bytes:
+    if image.mode != "RGB":
+        image = image.convert("RGB")
+
+    # A4 at 300 DPI. This app uses A4 only.
+    page_width, page_height = 2480, 3508
+    available_width = page_width - margin * 2
+    available_height = page_height - margin * 2
+
+    img_width, img_height = image.size
+    scale = min(available_width / img_width, available_height / img_height)
+    new_width = int(img_width * scale)
+    new_height = int(img_height * scale)
+
+    resized = image.resize((new_width, new_height), Image.LANCZOS)
+    page = Image.new("RGB", (page_width, page_height), "white")
+    x = (page_width - new_width) // 2
+    y = (page_height - new_height) // 2
+    page.paste(resized, (x, y))
+
+    buffer = BytesIO()
+    page.save(buffer, format="PDF", resolution=300.0)
+    buffer.seek(0)
+    return buffer.getvalue()
